@@ -1,0 +1,315 @@
+{
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0.2,
+    "max_tokens": 8192,
+    "throttle_sec": 0.5,
+    "languages": ["zh", "en"],
+    "analysis_concurrency": 3,
+    "enrichment_concurrency": 2
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "ai-blogger",
+    "profile_settings": {
+      "ai-blogger": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "sources": {
+    "github": [
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "codex",
+        "enabled": true,
+        "category": "open-source",
+        "profile": "ai-blogger"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "openai-python",
+        "enabled": true,
+        "category": "official-release",
+        "profile": "ai-blogger"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "anthropic-sdk-python",
+        "enabled": true,
+        "category": "official-release",
+        "profile": "ai-blogger"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "google-gemini",
+        "repo": "gemini-cli",
+        "enabled": true,
+        "category": "open-source",
+        "profile": "ai-blogger"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "huggingface",
+        "repo": "transformers",
+        "enabled": true,
+        "category": "open-source",
+        "profile": "ai-blogger"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ollama",
+        "repo": "ollama",
+        "enabled": true,
+        "category": "open-source",
+        "profile": "ai-blogger"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "langchain-ai",
+        "repo": "langchain",
+        "enabled": true,
+        "category": "open-source",
+        "profile": "ai-blogger"
+      }
+    ],
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 25,
+      "min_score": 150,
+      "category": "community",
+      "profile": "ai-blogger"
+    },
+    "rss": [
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "official-release",
+        "profile": "ai-blogger",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "enabled": true,
+        "category": "official-release",
+        "profile": "ai-blogger",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/rss/",
+        "enabled": true,
+        "category": "official-release",
+        "profile": "ai-blogger",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Microsoft AI",
+        "url": "https://news.microsoft.com/source/topics/ai/feed/",
+        "enabled": false,
+        "category": "official-release",
+        "profile": "ai-blogger",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "NVIDIA Generative AI",
+        "url": "https://developer.nvidia.com/blog/tag/generative-ai/feed/",
+        "enabled": true,
+        "category": "research-tools",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "category": "research-tools",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "analysis",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "arXiv Artificial Intelligence",
+        "url": "https://rss.arxiv.org/rss/cs.AI",
+        "enabled": false,
+        "category": "research-tools",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "enabled": true,
+        "category": "media",
+        "profile": "ai-blogger",
+        "content_extractor": "trafilatura"
+      }
+    ],
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 60,
+          "category": "community",
+          "profile": "ai-blogger"
+        },
+        {
+          "subreddit": "LocalLLaMA",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 8,
+          "min_score": 60,
+          "category": "community",
+          "profile": "ai-blogger"
+        }
+      ],
+      "users": [],
+      "fetch_comments": 5
+    },
+    "telegram": {
+      "enabled": true,
+      "channels": [
+        {
+          "channel": "zaihuapd",
+          "enabled": true,
+          "fetch_limit": 12,
+          "category": "community",
+          "profile": "ai-blogger"
+        }
+      ]
+    },
+    "twitter": {
+      "enabled": false,
+      "mode": "apify",
+      "users": ["OpenAI", "AnthropicAI", "GoogleDeepMind", "karpathy", "ylecun"],
+      "fetch_limit": 10,
+      "category": "official-release",
+      "profile": "ai-blogger",
+      "fetch_reply_text": false,
+      "max_replies_per_tweet": 3,
+      "max_tweets_to_expand": 10,
+      "reply_min_likes": 10,
+      "apify_token_env": "APIFY_TOKEN"
+    },
+    "openbb": {
+      "enabled": false,
+      "fetch_filings": false,
+      "watchlists": []
+    },
+    "ossinsight": {
+      "enabled": true,
+      "period": "past_24_hours",
+      "languages": ["All", "Python", "TypeScript"],
+      "keywords": ["ai", "llm", "agent", "mcp", "model", "multimodal", "rag"],
+      "min_stars": 20,
+      "max_items": 15,
+      "category": "open-source",
+      "profile": "ai-blogger"
+    },
+    "gdelt": {
+      "enabled": false,
+      "query": "artificial intelligence",
+      "mode": "ArtList",
+      "max_records": 30,
+      "timespan": "24h",
+      "language": "english",
+      "country": null,
+      "category": "media",
+      "profile": "ai-blogger"
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "(AI OR 人工智能 OR 大模型 OR AIGC)",
+      "language": "zh-CN",
+      "country": "CN",
+      "ceid": "CN:zh-Hans",
+      "max_results": 15,
+      "category": "media",
+      "profile": "ai-blogger"
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 18,
+    "profile_order": [
+      "ai-blogger",
+      "tech-news",
+      "tech-blog",
+      "finance-news"
+    ],
+    "category_groups": {
+      "official": {
+        "name": "官方发布",
+        "limit": 7,
+        "categories": ["official-release"]
+      },
+      "open_source": {
+        "name": "开源与工具",
+        "limit": 5,
+        "categories": ["open-source", "research-tools"]
+      },
+      "analysis": {
+        "name": "深度解读",
+        "limit": 4,
+        "categories": ["analysis"]
+      },
+      "community": {
+        "name": "社区热点",
+        "limit": 4,
+        "categories": ["community"]
+      },
+      "media": {
+        "name": "中英媒体",
+        "limit": 4,
+        "categories": ["media"]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 2
+  },
+  "webhook": {
+    "enabled": false,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "delivery": "summary_and_items",
+    "overview_position": "first",
+    "platform": "generic",
+    "layout": "markdown",
+    "fallback_layout": "markdown",
+    "languages": ["zh"],
+    "request_body": {
+      "title": "#{message_title}",
+      "content": "#{summary}"
+    },
+    "headers": ""
+  }
+}

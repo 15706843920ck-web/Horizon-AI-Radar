@@ -1,0 +1,48 @@
+{
+  "id": "ai-blogger",
+  "name": "AI Blogger Radar",
+  "display_names": {
+    "zh": "AI 选题雷达",
+    "en": "AI Content Radar"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 1800,
+    "enrichment_max_chars": 10000,
+    "sampling": "head-middle-tail"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "why_it_matters",
+        "type": "section",
+        "tools": ["web_search"]
+      },
+      {
+        "id": "content_angle",
+        "type": "section",
+        "tools": []
+      },
+      {
+        "id": "evidence_check",
+        "type": "section",
+        "tools": ["web_search"],
+        "optional": true
+      },
+      {
+        "id": "community_discussion",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}
